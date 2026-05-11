@@ -1,0 +1,61 @@
+// ServerInterface.java
+import java.rmi.*;
+public interface ServerInterface extends Remote{
+
+    public String Concat(String a, String b) throws RemoteException;
+
+}
+
+// ServerImpl.java
+import java.rmi.*;
+import java.rmi.server.UnicastRemoteObject;
+
+public class ServerImpl extends UnicastRemoteObject implements ServerInterface{
+
+    public ServerImpl() throws RemoteException {
+        super();
+    }
+    public String Concat(String a,String b) throws RemoteException{
+        return a+b;
+    }
+}
+
+// Server.java
+import java.rmi.*;
+import java.rmi.registry.LocateRegistry;
+
+public class Server{
+    public static void main(String args[]){
+        
+        try {
+            LocateRegistry.createRegistry(1099);
+            ServerImpl stub = new ServerImpl();
+            Naming.rebind("rmi://localhost/server", stub);
+            System.out.println("Server Running...");
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }        
+    }
+}
+
+// Client.java
+import java.rmi.*;
+import java.util.Scanner;
+
+public class Client {
+    public static void main(String[] args) {
+        try{
+            Scanner sc = new Scanner(System.in);
+            ServerInterface stub = (ServerInterface) Naming.lookup("rmi://localhost/server");
+            
+            System.out.println("Enter String 1:");
+            String a = sc.nextLine();
+            System.out.println("Enter String 2:");
+            String b = sc.nextLine();
+            System.out.println("Concate String:"+ stub.Concat(a, b));
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
+}
