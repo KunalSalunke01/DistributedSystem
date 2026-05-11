@@ -93,7 +93,7 @@ public class Ring {
                     init = temp;
                 }
 
-                temp++;
+                temp = (temp+1)%n;
             }
 
             System.out.println("\nProcess "+ max + " selected as new coordinator");
